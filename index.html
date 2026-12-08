@@ -58,9 +58,9 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px so
 <script>
 const today=new Date();today.setHours(0,0,0,0);
 // ===== ONLINE SYNC (Firebase) — paste your 3 values here =====
-const FIREBASE_DB_URL='';   // e.g. https://vivyaa-xxxx-default-rtdb.asia-southeast1.firebasedatabase.app
-const FIREBASE_API_KEY='';  // Firebase Project settings → Web API Key
-const ADMIN_EMAIL='';       // the admin user email you created in Firebase Authentication
+const FIREBASE_DB_URL='https://vivyaa-d102e-default-rtdb.asia-southeast1.firebasedatabase.app';   // e.g. https://vivyaa-xxxx-default-rtdb.asia-southeast1.firebasedatabase.app
+const FIREBASE_API_KEY='AIzaSyDfZhMrMaQRQ81uzQDxBdWWdJd8izj2oFY';  // Firebase Project settings → Web API Key
+const ADMIN_EMAIL='kotianvivya@gmail.com';       // the admin user email you created in Firebase Authentication
 // =============================================================
 const FB=!!(FIREBASE_DB_URL&&FIREBASE_API_KEY&&ADMIN_EMAIL);
 let fbToken=null,fbRefreshToken=null,sharedFail=false,slotCounts={},adminBookings=null;
