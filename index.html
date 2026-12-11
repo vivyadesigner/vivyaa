@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vivyaa Designer — Booking Demo</title>
+<title>Vivyaa Designer</title>
 <style>
 :root{--gold:#d4af37;--bg:#0c0c0c;--panel:#171717;--muted:#aaa;--line:#343434}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Arial,sans-serif}body.product-link-mode #admin,body.product-link-mode #mainTabs,body.product-link-mode #shop>h2{display:none!important}body.product-link-mode #shop{display:block!important}body.product-link-mode #products{max-width:720px;margin:0 auto}body.product-link-mode header{padding:14px 10px}body.product-link-mode main{padding:12px}
@@ -34,27 +34,47 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px so
 .dateCell.blocked,.dateCell.booked{background:#c62828!important;color:#fff!important;border-color:#c62828!important;font-weight:700}
 .dateCell.selected{outline:2px solid #e0b74c;outline-offset:1px}
 .dateCell.past{opacity:.35;cursor:not-allowed}
+
+.langBar{display:flex;gap:8px;justify-content:center;margin-top:12px}.langBtn{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:6px 16px;border-radius:20px;font-size:13px}.langBtn.active{background:var(--gold);color:#111}
+.advBox{text-align:center;margin:10px 0}.advAmt{display:block;font-size:34px;font-weight:bold;color:var(--gold)}
+.qrBox{background:#fff;padding:12px;border-radius:12px;width:fit-content;margin:12px auto}
+.upiRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}.upiRow button{padding:7px 12px}
+.payBtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.payBtn{display:inline-block;padding:11px 14px;border:1px solid var(--gold);border-radius:8px;color:var(--gold);text-decoration:none;font-weight:bold;background:#111}
+#success{position:fixed;inset:0;background:var(--bg);z-index:50;overflow:auto;display:flex;align-items:center;justify-content:center;padding:20px}.successBox{max-width:460px;width:100%;text-align:center}.tick svg{width:110px;height:110px}.okMsg{font-size:17px;line-height:1.5}.okSummary{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;font-size:14px;line-height:1.6}
+.waBtn{background:#25D366;color:#06361a;padding:9px 12px;font-size:12px;white-space:nowrap}.waBtn.sent1{background:#c62828;color:#fff}.waBtn.sent2{background:#1565c0;color:#fff}
 </style>
 </head>
 <body>
-<header><div class="logo">VIVYAA DESIGNER</div><div class="tag">Where Style Meets Your Imagination</div></header>
+<header><div class="logo">VIVYAA DESIGNER</div><div class="tag" data-i="tagline">Where Style Meets Your Imagination</div><div class="langBar"><button class="langBtn" data-lang="en" onclick="setLang('en')">English</button><button class="langBtn" data-lang="hi" onclick="setLang('hi')">हिंदी</button><button class="langBtn" data-lang="kn" onclick="setLang('kn')">ಕನ್ನಡ</button></div></header>
 <main>
 <div class="tabs" id="mainTabs"><button class="tab active" onclick="showTab('shop')">Customer Website</button><button class="tab" onclick="adminTab()">Admin Panel</button></div>
 <div id="adminLoginBox" class="panel hidden"><h2>Admin Login</h2><label>Admin Password</label><input id="adminPasswordInput" type="password" placeholder="Enter admin password"><button onclick="verifyAdminLogin()">LOGIN</button><p id="adminLoginMsg" class="muted"></p></div>
 <section id="shop">
-<h2>Designer Collection</h2><div id="products" class="grid"></div>
-<div id="booking" class="panel hidden"><h2>Order Booking</h2>
+<h2 data-i="collection">Designer Collection</h2><div id="products" class="grid"></div>
+<div id="booking" class="panel hidden"><h2 data-i="bookTitle"></h2>
 <div id="selectedProductInfo"></div>
-<label>Delivery / Required Date (60 available booking dates)</label><div id="calendar"></div><p id="dateStatus" class="muted">Select an available date.</p>
-<button id="continue" onclick="continueAfterDate()" disabled>CONTINUE</button>
-<div id="customerDetails" class="hidden"><label>Customer Name</label><input id="customerName" placeholder="Enter your name"><label>Place / Address</label><input id="place" placeholder="Enter your place"><label>WhatsApp Number</label><input id="phone" inputmode="tel" placeholder="Enter WhatsApp number"><button id="submitOrder" onclick="sendBooking()">CONTINUE TO WHATSAPP</button></div>
-</div></section>
-<section id="admin" class="hidden"><div id="fbStatus" class="notice" style="margin-bottom:12px"></div><div class="panel"><h2>Admin — Product Age & Price</h2><p class="muted">Each product has its own age/price list. Demo data is saved in this browser.</p>
-<label>Product ID</label><input id="newProductId" placeholder="VD-001" value="VD-001"><label>Product Name</label><input id="newProduct" placeholder="Product name">
+<label data-i="dateLabel"></label><div id="calendar"></div><p id="dateStatus" class="muted"></p>
+<button id="continue" onclick="continueAfterDate()" disabled data-i="continue"></button>
+<div id="customerDetails" class="hidden"><label data-i="lName"></label><input id="customerName" data-ph="phName"><label data-i="lPlace"></label><input id="place" data-ph="phPlace"><label data-i="lPhone"></label><input id="phone" inputmode="tel" data-ph="phPhone"><button id="submitOrder" onclick="goPayment()" data-i="toPay"></button></div>
+</div>
+<div id="payment" class="panel hidden"><h2 data-i="payTitle"></h2>
+<div id="payInfo"></div>
+<div class="advBox"><span class="advAmt">₹500</span><span class="muted" data-i="advFixed"></span></div>
+<div class="qrBox"><svg style="width:min(230px,70vw);height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" shape-rendering="crispEdges" role="img" aria-label="UPI QR code"><rect width="49" height="49" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM17 4h1v1h-1zM21 4h9v1h-9zM31 4h2v1h-2zM34 4h2v1h-2zM38 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h2v1h-2zM28 5h5v1h-5zM38 5h1v1h-1zM44 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h4v1h-4zM21 6h2v1h-2zM25 6h3v1h-3zM29 6h1v1h-1zM31 6h1v1h-1zM38 6h1v1h-1zM40 6h3v1h-3zM44 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h2v1h-2zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM38 7h1v1h-1zM40 7h3v1h-3zM44 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM22 8h3v1h-3zM26 8h4v1h-4zM32 8h5v1h-5zM38 8h1v1h-1zM40 8h3v1h-3zM44 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h3v1h-3zM16 9h2v1h-2zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM29 9h1v1h-1zM31 9h2v1h-2zM34 9h1v1h-1zM38 9h1v1h-1zM44 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h7v1h-7zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM30 11h2v1h-2zM35 11h2v1h-2zM4 12h1v1h-1zM6 12h5v1h-5zM14 12h2v1h-2zM18 12h5v1h-5zM26 12h1v1h-1zM28 12h3v1h-3zM33 12h2v1h-2zM36 12h1v1h-1zM38 12h5v1h-5zM5 13h2v1h-2zM11 13h1v1h-1zM13 13h3v1h-3zM17 13h5v1h-5zM23 13h5v1h-5zM32 13h1v1h-1zM35 13h2v1h-2zM38 13h1v1h-1zM40 13h2v1h-2zM44 13h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM29 14h4v1h-4zM34 14h1v1h-1zM36 14h1v1h-1zM39 14h3v1h-3zM43 14h1v1h-1zM6 15h2v1h-2zM12 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM25 15h1v1h-1zM28 15h1v1h-1zM31 15h2v1h-2zM34 15h1v1h-1zM37 15h3v1h-3zM41 15h1v1h-1zM43 15h2v1h-2zM4 16h2v1h-2zM9 16h3v1h-3zM14 16h2v1h-2zM20 16h2v1h-2zM23 16h2v1h-2zM28 16h3v1h-3zM32 16h2v1h-2zM41 16h3v1h-3zM6 17h2v1h-2zM12 17h1v1h-1zM14 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM26 17h1v1h-1zM29 17h3v1h-3zM34 17h9v1h-9zM44 17h1v1h-1zM4 18h2v1h-2zM10 18h2v1h-2zM13 18h4v1h-4zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h10v1h-10zM36 18h1v1h-1zM38 18h2v1h-2zM41 18h2v1h-2zM4 19h2v1h-2zM7 19h2v1h-2zM12 19h6v1h-6zM19 19h1v1h-1zM25 19h3v1h-3zM31 19h1v1h-1zM34 19h2v1h-2zM38 19h1v1h-1zM40 19h2v1h-2zM5 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM13 20h3v1h-3zM17 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM24 20h5v1h-5zM30 20h2v1h-2zM33 20h1v1h-1zM36 20h2v1h-2zM42 20h1v1h-1zM4 21h3v1h-3zM8 21h2v1h-2zM15 21h1v1h-1zM17 21h2v1h-2zM20 21h1v1h-1zM22 21h3v1h-3zM26 21h2v1h-2zM30 21h6v1h-6zM37 21h2v1h-2zM40 21h1v1h-1zM43 21h2v1h-2zM4 22h2v1h-2zM7 22h5v1h-5zM13 22h3v1h-3zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM31 22h3v1h-3zM37 22h2v1h-2zM42 22h1v1h-1zM4 23h2v1h-2zM7 23h3v1h-3zM12 23h1v1h-1zM15 23h2v1h-2zM18 23h1v1h-1zM23 23h2v1h-2zM30 23h5v1h-5zM43 23h1v1h-1zM5 24h3v1h-3zM10 24h1v1h-1zM13 24h1v1h-1zM15 24h2v1h-2zM18 24h2v1h-2zM22 24h1v1h-1zM24 24h3v1h-3zM28 24h1v1h-1zM39 24h1v1h-1zM42 24h2v1h-2zM6 25h1v1h-1zM8 25h2v1h-2zM11 25h8v1h-8zM21 25h1v1h-1zM23 25h3v1h-3zM27 25h4v1h-4zM32 25h4v1h-4zM37 25h4v1h-4zM44 25h1v1h-1zM4 26h2v1h-2zM10 26h5v1h-5zM17 26h3v1h-3zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM29 26h3v1h-3zM33 26h1v1h-1zM36 26h1v1h-1zM38 26h1v1h-1zM40 26h1v1h-1zM4 27h1v1h-1zM8 27h1v1h-1zM13 27h4v1h-4zM18 27h3v1h-3zM24 27h2v1h-2zM28 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM39 27h3v1h-3zM4 28h1v1h-1zM6 28h1v1h-1zM10 28h10v1h-10zM21 28h2v1h-2zM24 28h1v1h-1zM26 28h1v1h-1zM28 28h6v1h-6zM35 28h1v1h-1zM37 28h1v1h-1zM43 28h2v1h-2zM5 29h5v1h-5zM12 29h2v1h-2zM16 29h1v1h-1zM20 29h1v1h-1zM23 29h3v1h-3zM27 29h1v1h-1zM29 29h2v1h-2zM33 29h1v1h-1zM35 29h2v1h-2zM38 29h3v1h-3zM44 29h1v1h-1zM5 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM16 30h3v1h-3zM20 30h2v1h-2zM25 30h1v1h-1zM31 30h3v1h-3zM37 30h1v1h-1zM39 30h2v1h-2zM43 30h1v1h-1zM4 31h2v1h-2zM7 31h1v1h-1zM11 31h2v1h-2zM15 31h2v1h-2zM18 31h2v1h-2zM23 31h3v1h-3zM28 31h1v1h-1zM30 31h2v1h-2zM34 31h1v1h-1zM40 31h2v1h-2zM6 32h2v1h-2zM10 32h2v1h-2zM13 32h2v1h-2zM16 32h3v1h-3zM20 32h2v1h-2zM25 32h3v1h-3zM29 32h3v1h-3zM33 32h2v1h-2zM42 32h1v1h-1zM4 33h1v1h-1zM6 33h2v1h-2zM9 33h1v1h-1zM11 33h1v1h-1zM13 33h1v1h-1zM15 33h1v1h-1zM17 33h1v1h-1zM19 33h2v1h-2zM22 33h1v1h-1zM24 33h2v1h-2zM28 33h1v1h-1zM31 33h2v1h-2zM35 33h6v1h-6zM42 33h3v1h-3zM4 34h1v1h-1zM7 34h1v1h-1zM10 34h4v1h-4zM15 34h1v1h-1zM18 34h2v1h-2zM22 34h2v1h-2zM26 34h1v1h-1zM29 34h1v1h-1zM33 34h2v1h-2zM38 34h5v1h-5zM4 35h1v1h-1zM7 35h3v1h-3zM11 35h2v1h-2zM16 35h1v1h-1zM18 35h2v1h-2zM23 35h3v1h-3zM28 35h1v1h-1zM32 35h1v1h-1zM35 35h2v1h-2zM38 35h1v1h-1zM41 35h1v1h-1zM43 35h2v1h-2zM4 36h4v1h-4zM9 36h4v1h-4zM15 36h1v1h-1zM17 36h2v1h-2zM20 36h5v1h-5zM26 36h1v1h-1zM29 36h1v1h-1zM32 36h2v1h-2zM35 36h6v1h-6zM42 36h1v1h-1zM44 36h1v1h-1zM12 37h1v1h-1zM17 37h1v1h-1zM19 37h7v1h-7zM27 37h1v1h-1zM29 37h1v1h-1zM35 37h2v1h-2zM40 37h2v1h-2zM43 37h1v1h-1zM4 38h7v1h-7zM14 38h3v1h-3zM21 38h1v1h-1zM24 38h2v1h-2zM28 38h5v1h-5zM34 38h3v1h-3zM38 38h1v1h-1zM40 38h1v1h-1zM42 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h2v1h-2zM15 39h1v1h-1zM17 39h6v1h-6zM25 39h3v1h-3zM29 39h1v1h-1zM31 39h2v1h-2zM36 39h1v1h-1zM40 39h2v1h-2zM43 39h2v1h-2zM4 40h1v1h-1zM6 40h3v1h-3zM10 40h1v1h-1zM12 40h3v1h-3zM16 40h1v1h-1zM18 40h3v1h-3zM23 40h1v1h-1zM25 40h1v1h-1zM28 40h1v1h-1zM30 40h3v1h-3zM34 40h1v1h-1zM36 40h5v1h-5zM42 40h1v1h-1zM4 41h1v1h-1zM6 41h3v1h-3zM10 41h1v1h-1zM12 41h1v1h-1zM17 41h2v1h-2zM20 41h1v1h-1zM22 41h3v1h-3zM26 41h2v1h-2zM31 41h2v1h-2zM35 41h1v1h-1zM39 41h1v1h-1zM4 42h1v1h-1zM6 42h3v1h-3zM10 42h1v1h-1zM12 42h1v1h-1zM14 42h1v1h-1zM19 42h1v1h-1zM22 42h1v1h-1zM25 42h1v1h-1zM30 42h3v1h-3zM34 42h2v1h-2zM38 42h1v1h-1zM40 42h2v1h-2zM4 43h1v1h-1zM10 43h1v1h-1zM13 43h1v1h-1zM15 43h2v1h-2zM18 43h1v1h-1zM20 43h2v1h-2zM24 43h3v1h-3zM28 43h1v1h-1zM31 43h2v1h-2zM34 43h1v1h-1zM36 43h2v1h-2zM39 43h3v1h-3zM43 43h1v1h-1zM4 44h7v1h-7zM12 44h2v1h-2zM15 44h6v1h-6zM24 44h1v1h-1zM26 44h1v1h-1zM28 44h3v1h-3zM33 44h1v1h-1zM35 44h1v1h-1zM38 44h1v1h-1zM42 44h1v1h-1z"/></svg></div><p class="muted" style="text-align:center" data-i="qrHint"></p>
+<div class="upiRow"><span data-i="upiId"></span> <b id="upiIdText">kotianvivya96@okicici</b><button class="secondary" onclick="copyUpi()" data-i="copy"></button></div>
+<div class="payBtns"><a class="payBtn" id="payGpay">Google Pay</a><a class="payBtn" id="payPhonePe">PhonePe</a><a class="payBtn" id="payPaytm">Paytm</a><a class="payBtn" id="payUpi" data-i="otherUpi"></a></div>
+<label data-i="utrLabel"></label><input id="utr" maxlength="30" autocomplete="off" data-ph="utrPh">
+<p class="notice" data-i="payNote"></p>
+<button id="paidBtn" onclick="confirmPaid()" data-i="paidBtn"></button> <button class="secondary" onclick="backFromPay()" data-i="back"></button>
+</div>
+</section>
+<section id="admin" class="hidden"><div id="fbStatus" class="notice" style="margin-bottom:12px"></div><div class="panel"><h2>Admin — Product Age & Price</h2><p class="muted">Each product has its own age/price list. Products are saved online, so you can see them on any phone after login.</p>
+<label>Product ID (automatic)</label><input id="newProductId" readonly value="VD-001"><label>Product Name</label><input id="newProduct" placeholder="Product name"><label>Product Photo (customers will see it)</label><input type="file" id="newPhoto" accept="image/*" onchange="photoPicked(this)"><img id="photoPreview" class="productPhoto hidden" style="max-height:180px;margin-top:8px" alt="">
 <div id="agePrices"></div><button class="secondary" onclick="addAgeRow()">+ Add Age & Price</button><p></p><button onclick="saveProduct()">Save Product</button>
-</div><div class="panel"><h2>Product Order Links</h2><p class="muted">Each product has its own link. Copy it or share it on WhatsApp. When the customer opens the link, only that product is shown. If you change a price, copy the link again.</p><div id="productLinks"></div></div><div class="panel"><h2>Previous Products & Link Details</h2><p class="muted">All previously added products and their old links are hidden here until you open this section.</p><button class="secondary" id="allProductsHistoryBtn" onclick="toggleAllProductsHistory()">VIEW PRODUCT & LINK DETAILS</button><div id="allProductsHistory" class="hidden"></div></div><div class="panel"><h2>Global Booking Slots</h2><p>All products share the same delivery-date capacity: <b>2 orders per date</b>.</p><label>Capacity per date</label><input id="capacity" type="number" min="1" value="2"><button onclick="saveCapacity()">Save Capacity</button><label>Block a Date</label><div class="linkActions"><input id="blockDatePicker" type="date" onchange="updateDateBlockButton()"><button id="dateToggleBtn" onclick="toggleSelectedDateBlock()">BLOCK SELECTED DATE</button></div><div class="linkActions"><button class="secondary" onclick="quickBlockDate(0)">BLOCK TODAY</button><button class="secondary" onclick="quickBlockDate(1)">BLOCK TOMORROW</button></div><p class="muted">Select a date and press BLOCK. Blocked dates appear below; press UNBLOCK to reopen them.</p><div id="blockedDateList"></div></div>
+</div><div class="panel"><h2>Product Order Links</h2><p class="muted">Each product has its own link. Copy it or share it on WhatsApp. When the customer opens the link, only that product is shown. If you change a price, copy the link again.</p><button class="secondary" id="linksToggleBtn" onclick="toggleLinks()">HIDE PRODUCT LINKS</button><div id="productLinks"></div></div><div class="panel"><h2>Previous Products & Link Details</h2><p class="muted">All previously added products and their old links are hidden here until you open this section.</p><button class="secondary" id="allProductsHistoryBtn" onclick="toggleAllProductsHistory()">VIEW PRODUCT & LINK DETAILS</button><div id="allProductsHistory" class="hidden"></div></div><div class="panel"><h2>Global Booking Slots</h2><p>All products share the same delivery-date capacity: <b>2 orders per date</b>.</p><label>Capacity per date</label><input id="capacity" type="number" min="1" value="2"><button onclick="saveCapacity()">Save Capacity</button><label>Block a Date</label><div class="linkActions"><input id="blockDatePicker" type="date" onchange="updateDateBlockButton()"><button id="dateToggleBtn" onclick="toggleSelectedDateBlock()">BLOCK SELECTED DATE</button></div><div class="linkActions"><button class="secondary" onclick="quickBlockDate(0)">BLOCK TODAY</button><button class="secondary" onclick="quickBlockDate(1)">BLOCK TOMORROW</button></div><p class="muted">Select a date and press BLOCK. Blocked dates appear below; press UNBLOCK to reopen them.</p><div id="blockedDateList"></div></div>
 <div class="panel"><h2>Bookings (Admin Only)</h2><button class="secondary" onclick="refreshAll()">REFRESH</button><div id="bookingList"></div></div></section>
 </main>
+<div id="success" class="hidden"><div class="successBox"><div class="tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#1faa59"/><path d="M14 27l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 data-i="okTitle"></h2><p class="okMsg" data-i="okMsg"></p><div id="okSummary" class="okSummary"></div><button id="waBtn" onclick="continueWhatsApp()" data-i="contWA"></button><p class="muted" data-i="okNote"></p></div></div>
 <script>
 const today=new Date();today.setHours(0,0,0,0);
 // ===== ONLINE SYNC (Firebase) — paste your 3 values here =====
@@ -63,6 +83,33 @@ const FIREBASE_API_KEY='AIzaSyDfZhMrMaQRQ81uzQDxBdWWdJd8izj2oFY';  // Firebase P
 const ADMIN_EMAIL='kotianvivya@gmail.com';       // the admin user email you created in Firebase Authentication
 // =============================================================
 const FB=!!(FIREBASE_DB_URL&&FIREBASE_API_KEY&&ADMIN_EMAIL);
+
+const OWNER_WA='917892824577',UPI_ID='kotianvivya96@okicici',ADVANCE=500;
+const UPI_QUERY='pa=kotianvivya96@okicici&pn=Vivyaa%20Designer&am=500&cu=INR&tn=Vivyaa%20Advance';
+const SITE_URL='https://vivyadesigner.github.io/vivyaa-designer-shop/';
+const LOC={en:'en-IN',hi:'hi-IN',kn:'kn-IN'},LN={en:'English',hi:'हिंदी',kn:'ಕನ್ನಡ'};
+const WK={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],hi:['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'],kn:['ಭಾನು','ಸೋಮ','ಮಂಗಳ','ಬುಧ','ಗುರು','ಶುಕ್ರ','ಶನಿ']};
+const I18N={
+en:{tagline:'Where Style Meets Your Imagination',collection:'Designer Collection',selectAge:'Select Age',selectAgeFirst:'Select age',orderNow:'ORDER NOW',productId:'Product ID',invalidLink:'This link is not valid. Please ask Vivyaa Designer to send the product link again.',bookTitle:'Order Booking',dateLabel:'Delivery / Required Date (60 available booking dates)',dateHint:'Select an available date.',dateSelected:'Selected: {d} — Available',continue:'CONTINUE',lName:'Customer Name',lPlace:'Place / Address',lPhone:'WhatsApp Number',phName:'Enter your name',phPlace:'Enter your full address',phPhone:'Enter WhatsApp number',toPay:'CONTINUE TO PAYMENT',prodLbl:'Product',ageLbl:'Age',priceLbl:'Price',dateLbl:'Date',alertAge:'Please select age',alertDate:'Please select delivery date',alertFill:'Please fill all details and select a date',alertPhone:'Please enter a valid WhatsApp number',alertFull:'This date is full. Please choose another date.',alertNoNet:'Could not check available dates. Please check your internet and try again.',alertPlaceFail:'Could not place the order. Please check your internet and try again.',payTitle:'Pay ₹500 Advance to Confirm Booking',advFixed:'fixed advance amount',qrHint:'Scan this QR with any UPI app (Google Pay, PhonePe, Paytm). On a phone, use the buttons below.',upiId:'UPI ID:',copy:'COPY',copied:'UPI ID copied',otherUpi:'Other UPI App',utrLabel:'UPI Transaction ID (required)',utrPh:'Example: 123456789012 (see your UPI app)',alertUtr:'Please enter your UPI Transaction ID. You can find it in your UPI app under the payment details.',payNote:'After paying ₹500 in your UPI app, come back to this page and press the button below.',paidBtn:'I HAVE PAID ₹500 — CONFIRM BOOKING',back:'BACK',okTitle:'Booking Received!',okMsg:'Vivyaa Designer will contact you through WhatsApp within 24 hours.',okNote:'Please tap the button above to send your booking details on WhatsApp.',contWA:'CONTINUE TO WHATSAPP',advLbl:'Advance paid'},
+hi:{tagline:'जहाँ स्टाइल मिलता है आपकी कल्पना से',collection:'डिज़ाइनर कलेक्शन',selectAge:'उम्र चुनें',selectAgeFirst:'उम्र चुनें',orderNow:'अभी ऑर्डर करें',productId:'प्रोडक्ट आईडी',invalidLink:'यह लिंक सही नहीं है। कृपया विव्या डिज़ाइनर से प्रोडक्ट लिंक दोबारा भेजने को कहें।',bookTitle:'ऑर्डर बुकिंग',dateLabel:'डिलीवरी / आवश्यक तिथि (60 उपलब्ध बुकिंग तिथियाँ)',dateHint:'कोई उपलब्ध तिथि चुनें।',dateSelected:'चुनी गई: {d} — उपलब्ध',continue:'आगे बढ़ें',lName:'ग्राहक का नाम',lPlace:'स्थान / पता',lPhone:'WhatsApp नंबर',phName:'अपना नाम लिखें',phPlace:'अपना पूरा पता लिखें',phPhone:'WhatsApp नंबर लिखें',toPay:'भुगतान के लिए आगे बढ़ें',prodLbl:'प्रोडक्ट',ageLbl:'उम्र',priceLbl:'कीमत',dateLbl:'तिथि',alertAge:'कृपया उम्र चुनें',alertDate:'कृपया डिलीवरी की तिथि चुनें',alertFill:'कृपया सभी जानकारी भरें और तिथि चुनें',alertPhone:'कृपया सही WhatsApp नंबर लिखें',alertFull:'यह तिथि भर चुकी है। कृपया दूसरी तिथि चुनें।',alertNoNet:'उपलब्ध तिथियाँ जाँची नहीं जा सकीं। कृपया इंटरनेट जाँचकर दोबारा कोशिश करें।',alertPlaceFail:'ऑर्डर नहीं हो सका। कृपया इंटरनेट जाँचकर दोबारा कोशिश करें।',payTitle:'बुकिंग पक्की करने के लिए ₹500 एडवांस दें',advFixed:'निश्चित एडवांस राशि',qrHint:'किसी भी UPI ऐप (Google Pay, PhonePe, Paytm) से यह QR स्कैन करें। फ़ोन पर नीचे दिए बटन इस्तेमाल करें।',upiId:'UPI आईडी:',copy:'कॉपी',copied:'UPI आईडी कॉपी हो गई',otherUpi:'दूसरा UPI ऐप',utrLabel:'UPI ट्रांज़ैक्शन आईडी (ज़रूरी)',utrPh:'उदाहरण: 123456789012 (UPI ऐप में देखें)',alertUtr:'कृपया अपनी UPI ट्रांज़ैक्शन आईडी लिखें। यह आपके UPI ऐप में भुगतान विवरण में मिलेगी।',payNote:'अपने UPI ऐप में ₹500 का भुगतान करने के बाद इस पेज पर वापस आएँ और नीचे का बटन दबाएँ।',paidBtn:'मैंने ₹500 दे दिए — बुकिंग पक्की करें',back:'वापस',okTitle:'बुकिंग मिल गई!',okMsg:'विव्या डिज़ाइनर 24 घंटे के अंदर WhatsApp के माध्यम से आपसे संपर्क करेंगे।',okNote:'अपनी बुकिंग की जानकारी WhatsApp पर भेजने के लिए ऊपर का बटन दबाएँ।',contWA:'WhatsApp पर आगे बढ़ें',advLbl:'एडवांस भुगतान'},
+kn:{tagline:'ಶೈಲಿ ನಿಮ್ಮ ಕಲ್ಪನೆಯನ್ನು ಸೇರುವ ಜಾಗ',collection:'ಡಿಸೈನರ್ ಸಂಗ್ರಹ',selectAge:'ವಯಸ್ಸು ಆರಿಸಿ',selectAgeFirst:'ವಯಸ್ಸು ಆರಿಸಿ',orderNow:'ಈಗಲೇ ಆರ್ಡರ್ ಮಾಡಿ',productId:'ಉತ್ಪನ್ನ ಐಡಿ',invalidLink:'ಈ ಲಿಂಕ್ ಸರಿಯಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ವಿವ್ಯಾ ಡಿಸೈನರ್ ಅವರಿಂದ ಉತ್ಪನ್ನ ಲಿಂಕ್ ಮತ್ತೆ ಕಳಿಸಲು ಕೇಳಿ.',bookTitle:'ಆರ್ಡರ್ ಬುಕ್ಕಿಂಗ್',dateLabel:'ಡೆಲಿವರಿ / ಬೇಕಾದ ದಿನಾಂಕ (60 ಲಭ್ಯ ದಿನಾಂಕಗಳು)',dateHint:'ಲಭ್ಯವಿರುವ ದಿನಾಂಕ ಆರಿಸಿ.',dateSelected:'ಆರಿಸಿದ ದಿನಾಂಕ: {d} — ಲಭ್ಯ',continue:'ಮುಂದುವರಿಸಿ',lName:'ಗ್ರಾಹಕರ ಹೆಸರು',lPlace:'ಸ್ಥಳ / ವಿಳಾಸ',lPhone:'WhatsApp ಸಂಖ್ಯೆ',phName:'ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ',phPlace:'ನಿಮ್ಮ ಪೂರ್ಣ ವಿಳಾಸ ಬರೆಯಿರಿ',phPhone:'WhatsApp ಸಂಖ್ಯೆ ಬರೆಯಿರಿ',toPay:'ಪಾವತಿಗೆ ಮುಂದುವರಿಸಿ',prodLbl:'ಉತ್ಪನ್ನ',ageLbl:'ವಯಸ್ಸು',priceLbl:'ಬೆಲೆ',dateLbl:'ದಿನಾಂಕ',alertAge:'ದಯವಿಟ್ಟು ವಯಸ್ಸು ಆರಿಸಿ',alertDate:'ದಯವಿಟ್ಟು ಡೆಲಿವರಿ ದಿನಾಂಕ ಆರಿಸಿ',alertFill:'ದಯವಿಟ್ಟು ಎಲ್ಲ ವಿವರಗಳನ್ನು ತುಂಬಿ ಮತ್ತು ದಿನಾಂಕ ಆರಿಸಿ',alertPhone:'ದಯವಿಟ್ಟು ಸರಿಯಾದ WhatsApp ಸಂಖ್ಯೆ ಬರೆಯಿರಿ',alertFull:'ಈ ದಿನಾಂಕ ತುಂಬಿದೆ. ದಯವಿಟ್ಟು ಬೇರೆ ದಿನಾಂಕ ಆರಿಸಿ.',alertNoNet:'ಲಭ್ಯ ದಿನಾಂಕಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',alertPlaceFail:'ಆರ್ಡರ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',payTitle:'ಬುಕ್ಕಿಂಗ್ ಖಚಿತಪಡಿಸಲು ₹500 ಮುಂಗಡ ಪಾವತಿಸಿ',advFixed:'ನಿಗದಿತ ಮುಂಗಡ ಹಣ',qrHint:'ಯಾವುದೇ UPI ಆ್ಯಪ್ (Google Pay, PhonePe, Paytm) ನಿಂದ ಈ QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ. ಫೋನ್‌ನಲ್ಲಿದ್ದರೆ ಕೆಳಗಿನ ಬಟನ್‌ಗಳನ್ನು ಬಳಸಿ.',upiId:'UPI ಐಡಿ:',copy:'ಕಾಪಿ',copied:'UPI ಐಡಿ ಕಾಪಿ ಆಯಿತು',otherUpi:'ಬೇರೆ UPI ಆ್ಯಪ್',utrLabel:'UPI ಟ್ರಾನ್ಸಾಕ್ಷನ್ ಐಡಿ (ಕಡ್ಡಾಯ)',utrPh:'ಉದಾ: 123456789012 (UPI ಆ್ಯಪ್‌ನಲ್ಲಿ ನೋಡಿ)',alertUtr:'ದಯವಿಟ್ಟು ನಿಮ್ಮ UPI ಟ್ರಾನ್ಸಾಕ್ಷನ್ ಐಡಿ ಬರೆಯಿರಿ. ಅದು ನಿಮ್ಮ UPI ಆ್ಯಪ್‌ನ ಪಾವತಿ ವಿವರಗಳಲ್ಲಿ ಸಿಗುತ್ತದೆ.',payNote:'ನಿಮ್ಮ UPI ಆ್ಯಪ್‌ನಲ್ಲಿ ₹500 ಪಾವತಿಸಿದ ನಂತರ ಈ ಪುಟಕ್ಕೆ ಮರಳಿ ಬಂದು ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ.',paidBtn:'ನಾನು ₹500 ಪಾವತಿಸಿದ್ದೇನೆ — ಬುಕ್ಕಿಂಗ್ ಖಚಿತಪಡಿಸಿ',back:'ಹಿಂದೆ',okTitle:'ಬುಕ್ಕಿಂಗ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ!',okMsg:'ವಿವ್ಯಾ ಡಿಸೈನರ್ 24 ಗಂಟೆಗಳ ಒಳಗೆ WhatsApp ಮೂಲಕ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತಾರೆ.',okNote:'ನಿಮ್ಮ ಬುಕ್ಕಿಂಗ್ ವಿವರಗಳನ್ನು WhatsApp ನಲ್ಲಿ ಕಳಿಸಲು ಮೇಲಿನ ಬಟನ್ ಒತ್ತಿ.',contWA:'WhatsApp ಗೆ ಮುಂದುವರಿಸಿ',advLbl:'ಮುಂಗಡ ಹಣ'}
+};
+// Message the OWNER sends to the CUSTOMER from the Admin panel (language = language the customer used when booking)
+const MSG={
+en:b=>[`Hello ${b.name},`,'','Booking details:',`Customer name: ${b.name}`,`Phone number: ${b.phone}`,`Address: ${b.place}`,`Product: ${b.product} (${b.age})`,`Required date: ${niceDate(b.date)}`,`Advance paid: ₹${b.advance||ADVANCE}`,...(b.utr?['Transaction ID: '+b.utr]:[]),'',`You have booked ${b.product}. Your booking slot is locked. If you have any doubts, you can discuss here.`,'','Note: If you cancel the booking for any reason, the advance amount will not be refunded.','','Vivyaa Designer',SITE_URL].join('\n'),
+hi:b=>[`नमस्ते ${b.name},`,'','बुकिंग विवरण:',`ग्राहक का नाम: ${b.name}`,`फ़ोन नंबर: ${b.phone}`,`पता: ${b.place}`,`प्रोडक्ट: ${b.product} (${b.age})`,`आवश्यक तिथि: ${niceDate(b.date)}`,`एडवांस भुगतान: ₹${b.advance||ADVANCE}`,...(b.utr?['ट्रांज़ैक्शन आईडी: '+b.utr]:[]),'',`आपने ${b.product} बुक किया है। आपका बुकिंग स्लॉट लॉक हो गया है। कोई भी संदेह हो तो आप यहाँ बात कर सकते हैं।`,'','नोट: यदि आप किसी भी कारण से बुकिंग रद्द करते हैं, तो एडवांस राशि वापस नहीं की जाएगी।','','विव्या डिज़ाइनर',SITE_URL].join('\n'),
+kn:b=>[`ನಮಸ್ಕಾರ ${b.name},`,'','ಬುಕ್ಕಿಂಗ್ ವಿವರಗಳು:',`ಗ್ರಾಹಕರ ಹೆಸರು: ${b.name}`,`ಫೋನ್ ಸಂಖ್ಯೆ: ${b.phone}`,`ವಿಳಾಸ: ${b.place}`,`ಉತ್ಪನ್ನ: ${b.product} (${b.age})`,`ಬೇಕಾದ ದಿನಾಂಕ: ${niceDate(b.date)}`,`ಮುಂಗಡ ಹಣ: ₹${b.advance||ADVANCE}`,...(b.utr?['ಟ್ರಾನ್ಸಾಕ್ಷನ್ ಐಡಿ: '+b.utr]:[]),'',`ನೀವು ${b.product} ಅನ್ನು ಬುಕ್ ಮಾಡಿದ್ದೀರಿ. ನಿಮ್ಮ ಬುಕ್ಕಿಂಗ್ ಸ್ಲಾಟ್ ಲಾಕ್ ಆಗಿದೆ. ನಿಮಗೆ ಏನಾದರೂ ಸಂದೇಹ ಇದ್ದರೆ ಇಲ್ಲಿ ಚರ್ಚಿಸಬಹುದು.`,'','ಸೂಚನೆ: ನೀವು ಯಾವುದೇ ಕಾರಣಕ್ಕೆ ಬುಕ್ಕಿಂಗ್ ರದ್ದುಮಾಡಿದರೆ ಮುಂಗಡ ಹಣ ವಾಪಸ್ ಬರುವುದಿಲ್ಲ.','','ವಿವ್ಯಾ ಡಿಸೈನರ್',SITE_URL].join('\n')
+};
+let lang=(typeof localStorage!=='undefined'&&(function(){try{return localStorage.getItem('vivyaaLang')}catch(e){return null}})())||'en';if(!I18N[lang])lang='en';
+function t(k,v){let x=(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;if(v)for(const q in v)x=x.split('{'+q+'}').join(v[q]);return x}
+function niceDate(iso){const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:String(iso||'')}
+function waNumber(p){let d=String(p||'').replace(/\D/g,'');if(d.length===10)d='91'+d;else if(d.length===11&&d[0]==='0')d='91'+d.slice(1);return d}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));document.querySelectorAll('.langBtn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang))}
+function setLang(l){if(!I18N[l])return;lang=l;try{localStorage.vivyaaLang=l}catch(e){}applyLang();
+  const bookingOpen=!document.getElementById('booking').classList.contains('hidden');
+  if(!bookingOpen)renderProducts();
+  renderSelectedInfo();setDateStatus();if(bookingOpen)renderCalendar();
+  renderPayInfo();renderOkSummary()}
 let fbToken=null,fbRefreshToken=null,sharedFail=false,slotCounts={},adminBookings=null;
 async function fbRefresh(){if(!fbRefreshToken)return false;try{const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FIREBASE_API_KEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(fbRefreshToken)});if(!r.ok)return false;const j=await r.json();fbToken=j.id_token;fbRefreshToken=j.refresh_token;return true}catch(e){return false}}
 async function fbReq(method,path,body,auth){
@@ -87,7 +134,12 @@ async function loadShared(){
   }catch(e){sharedFail=true}
 }
 async function refreshAdminBookings(){if(!FB||!fbToken)return;try{const o=await fbReq('GET','bookings',undefined,true);adminBookings=Object.entries(o||{}).map(([id,b])=>({...b,id})).sort((x,y)=>(x.date||'').localeCompare(y.date||''))}catch(e){}}
-async function loadProductsFromServer(){if(!FB||!fbToken)return;try{const r=await fbReq('GET','products',undefined,true);if(r){products=Array.isArray(r.list)?r.list.filter(Boolean):[];try{localStorage.vivyaaProducts=JSON.stringify(products)}catch(e){}}else{await fbReq('PUT','products',{v:1,list:products},true)}}catch(e){}}
+async function loadProductsFromServer(){if(!FB||!fbToken)return;try{const r=await fbReq('GET','products',undefined,true);if(r){products=Array.isArray(r.list)?r.list.filter(Boolean):[];if(r.next)productCounter=Math.max(productCounter,Number(r.next)||0)}else{await fbReq('PUT','products',{v:1,list:stripProducts(),next:productCounter},true)}
+  try{const ph=await fbReq('GET','photos');if(ph)products.forEach(p=>{if(ph[p.id]&&ph[p.id].img)p.photo=ph[p.id].img})}catch(e){}
+  try{localStorage.vivyaaProducts=JSON.stringify(stripProducts())}catch(e){}}catch(e){}}
+let productCounter=Number((function(){try{return localStorage.getItem('vivyaaCounter')}catch(e){return 0}})()||0);
+function stripProducts(){return products.map(p=>{if(!FB)return p;const {photo,...r}=p;return r})}
+function nextProductId(){const mx=Math.max(productCounter,0,...products.map(p=>parseInt(String(p.id||'').replace(/\D/g,''))||0));return 'VD-'+String(mx+1).padStart(3,'0')}
 async function refreshAll(){if(FB){await loadShared();await refreshAdminBookings()}renderAdmin()}
 function countFor(key){return FB?(slotCounts[key]||0):bookings.filter(b=>b.date===key).length}
 async function deleteBooking(id,date){if(!confirm('Delete this booking and free the date slot?'))return;try{await fbReq('DELETE','slots/'+date+'/'+id,undefined,true);await fbReq('DELETE','bookings/'+id,undefined,true)}catch(e){alert('Could not delete. Please login again.')}await refreshAll()}
@@ -107,7 +159,7 @@ if(linkMode){
 }else{
   products=JSON.parse(lsGet('vivyaaProducts')||JSON.stringify(defaultProducts));
   products.forEach((p,i)=>{if(!p.id)p.id='VD-'+String(i+1).padStart(3,'0')});
-  products=products.filter(p=>p.id!=='VD-001'&&p.name!=='Premium Designer Dress');
+  products=products.filter(p=>p.name!=='Premium Designer Dress');
   try{localStorage.vivyaaProducts=JSON.stringify(products)}catch(e){}
 }
 let bookings=JSON.parse(lsGet('vivyaaBookings')||"[]");
@@ -115,13 +167,13 @@ let capacity=linkData&&linkData.c&&!FB?Number(linkData.c):Number(lsGet('vivyaaCa
 let blocked=linkData&&!FB?(Array.isArray(linkData.b)?linkData.b:[]):JSON.parse(lsGet('vivyaaBlocked')||"[]");
 let chosen=null,selectedDate=null;
 let currentLinkProduct=Number(localStorage.vivyaaCurrentLinkProduct||0);
-function saveAll(){try{if(!linkMode){products.forEach((p,i)=>{if(!p.id)p.id="VD-"+String(i+1).padStart(3,"0")});localStorage.vivyaaProducts=JSON.stringify(products);if(FB&&fbToken)fbReq('PUT','products',{v:1,list:products},true).catch(()=>{})}localStorage.vivyaaBookings=JSON.stringify(bookings)}catch(e){}}
+function saveAll(){try{if(!linkMode){products.forEach((p,i)=>{if(!p.id)p.id="VD-"+String(i+1).padStart(3,"0")});localStorage.vivyaaProducts=JSON.stringify(stripProducts());if(FB&&fbToken)fbReq('PUT','products',{v:1,list:stripProducts(),next:productCounter},true).catch(()=>{})}localStorage.vivyaaBookings=JSON.stringify(bookings)}catch(e){}}
 const DEFAULT_ADMIN_PASSWORD='1234';
 function adminTab(){if(FB&&!fbToken)adminLogin();else showTab('admin')}
 function adminLogin(){document.getElementById('shop').classList.add('hidden');document.getElementById('admin').classList.add('hidden');document.getElementById('adminLoginBox').classList.remove('hidden');document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',i===1));document.getElementById('adminPasswordInput').value='';document.getElementById('adminLoginMsg').textContent='';}
 async function verifyAdminLogin(){const entered=document.getElementById('adminPasswordInput').value;const msg=document.getElementById('adminLoginMsg');
   if(FB){try{await fbLogin(entered)}catch(e){msg.textContent='Incorrect password or no internet. Try again.';return}
-    msg.textContent='';document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('admin').classList.remove('hidden');await loadProductsFromServer();renderProducts();await refreshAll();return}
+    msg.textContent='';document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('admin').classList.remove('hidden');await loadProductsFromServer();document.getElementById('newProductId').value=nextProductId();renderProducts();await refreshAll();return}
   const saved=localStorage.vivyaaAdminPassword||DEFAULT_ADMIN_PASSWORD;if(entered===saved){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('admin').classList.remove('hidden');renderAdmin();}else{msg.textContent='Incorrect password. Try again.';}}
 function showTab(t){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('shop').classList.toggle('hidden',t!=='shop');document.getElementById('admin').classList.toggle('hidden',t!=='admin');document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',i===(t==='shop'?0:1)));renderProducts();renderAdmin()}
 function getProductLink(i){
@@ -143,9 +195,11 @@ function renderProductLinks(){
   const root=document.getElementById('productLinks');
   if(!root)return;
   if(!products.length){root.innerHTML='<p class="muted">No products added yet.</p>';return}
-  root.innerHTML=products.map((p,i)=>{const link=getProductLink(i);
-    return `<div class="panel"><b>${esc(p.id||("VD-"+String(i+1).padStart(3,"0")))} — ${esc(p.name)}</b><a class="productLink" href="${esc(link)}" target="_blank">${esc(link)}</a><div class="linkActions"><button onclick="copyProductLink(${i})">COPY LINK</button><button class="secondary" onclick="shareProductWhatsApp(${i})">SHARE ON WHATSAPP</button></div></div>`}).join('');
+  root.innerHTML=Array.from(products.keys()).reverse().map(i=>{const p=products[i],link=getProductLink(i);
+    return `<div class="panel">${p.photo?`<img src="${p.photo}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;float:left;margin-right:10px">`:''}<b>${esc(p.id||'')} — ${esc(p.name)}</b><a class="productLink" href="${esc(link)}" target="_blank">${esc(link)}</a><div class="linkActions"><button onclick="copyProductLink(${i})">COPY LINK</button><button class="secondary" onclick="shareProductWhatsApp(${i})">SHARE ON WHATSAPP</button></div></div>`}).join('');
 }
+function toggleLinks(){const h=lsGet('vivyaaLinksHidden')==='1';try{localStorage.vivyaaLinksHidden=h?'0':'1'}catch(e){}applyLinksToggle()}
+function applyLinksToggle(){const h=lsGet('vivyaaLinksHidden')==='1';const box=document.getElementById('productLinks'),b=document.getElementById('linksToggleBtn');if(box)box.classList.toggle('hidden',h);if(b)b.textContent=h?'SHOW PRODUCT LINKS':'HIDE PRODUCT LINKS'}
 function toggleAllProductsHistory(){
   const box=document.getElementById('allProductsHistory');
   if(!box)return;
@@ -159,7 +213,8 @@ function deleteProduct(i){
   const p=products[i];
   if(!p)return;
   if(!confirm(`Remove product ${p.id||''} — ${p.name}? This cannot be undone.`))return;
-  products.splice(i,1);
+  products.splice(i,1);ageSel={};
+  if(FB&&fbToken&&p.id)fbReq('DELETE','photos/'+p.id,undefined,true).catch(()=>{});
   currentLinkProduct=Math.max(0,Math.min(currentLinkProduct,products.length-1));
   localStorage.vivyaaCurrentLinkProduct=currentLinkProduct;
   saveAll();
@@ -170,25 +225,45 @@ function deleteProduct(i){
 function renderAllProductsHistory(){
   const box=document.getElementById('allProductsHistory');
   if(!box)return;
-  box.innerHTML=products.map((p,i)=>{
+  box.innerHTML=Array.from(products.keys()).reverse().map(i=>{const p=products[i];
     const prices=(p.prices||[]).map(x=>`${esc(x.age)} — ₹${esc(x.price)}`).join('<br>');
-    return `<div class="panel"><h3>${esc(p.id||("VD-"+String(i+1).padStart(3,"0")))} — ${esc(p.name)}</h3><p><b>Age & Prices</b><br>${prices||'No price details'}</p><div class="linkActions"><button class="secondary" onclick="copyProductLink(${i})">COPY LINK</button><button style="background:#b3261e;color:white" onclick="deleteProduct(${i})">REMOVE PRODUCT</button></div></div>`;
+    return `<div class="panel">${p.photo?`<img src="${p.photo}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;float:right">`:''}<h3>${esc(p.id||'')} — ${esc(p.name)}</h3><p><b>Age & Prices</b><br>${prices||'No price details'}</p><div class="linkActions"><button class="secondary" onclick="copyProductLink(${i})">COPY LINK</button><button style="background:#b3261e;color:white" onclick="deleteProduct(${i})">REMOVE PRODUCT</button></div></div>`;
   }).join('');
 }
-function renderProducts(){let root=document.getElementById('products');root.innerHTML='';let requested=linkMode?0:null;let list=products.map((p,i)=>({p,i})).filter(x=>requested===null||Number(requested)===x.i);if(requested!==null&&(!list.length)){root.innerHTML='<p>This link is not valid. Please ask Vivyaa Designer to send the product link again.</p>';return}list.forEach(({p,i})=>{let div=document.createElement('div');div.className='product';div.innerHTML=`${p.photo?`<img class="productPhoto" src="${p.photo}" alt="${esc(p.name)}">`:''}<h3>${esc(p.name)}</h3><p class="muted"><b>Product ID:</b> ${esc(p.id||("VD-"+String(i+1).padStart(3,"0")))}</p><label>Select Age</label><div class="ageButtons" id="ages${i}" style="display:flex;flex-wrap:wrap;gap:7px">${p.prices.map((x,j)=>`<button class="secondary ageBtn" data-age="${j}" onclick="selectAge(${i},${j})">${esc(x.age)}</button>`).join('')}</div><div class="price" id="price${i}">Select age</div><button id="order${i}" onclick="order(${i})" disabled>ORDER NOW</button>`;root.appendChild(div);});if(requested!==null){document.querySelector('#shop h2').textContent='Order '+products[Number(requested)].name;}}
-function selectAge(i,j){let p=products[i];let buttons=document.querySelectorAll(`#ages${i} .ageBtn`);buttons.forEach((b,k)=>{b.disabled=true;b.classList.toggle('active',k===j);b.style.background=k===j?'var(--gold)':'transparent';b.style.color=k===j?'#111':'var(--gold)';});document.getElementById(`price${i}`).textContent=`₹${p.prices[j].price}`;let orderBtn=document.getElementById(`order${i}`);orderBtn.disabled=false;orderBtn.dataset.age=j;}
-async function order(i){if(FB){await loadShared();if(sharedFail){alert('Could not check available dates. Please check your internet and try again.');return}}let age=document.getElementById(`order${i}`).dataset.age;if(age===undefined){alert('Please select age');return}chosen={product:products[i].name,age:products[i].prices[age].age,price:products[i].prices[age].price};document.getElementById('selectedProductInfo').innerHTML=`<p><b>Product:</b> ${esc(chosen.product)}<br><b>Age:</b> ${esc(chosen.age)}<br><b>Price:</b> ₹${chosen.price}</p>`;document.getElementById('booking').classList.remove('hidden');document.getElementById('customerDetails').classList.add('hidden');selectedDate=null;document.getElementById('continue').disabled=true;renderCalendar();document.getElementById('booking').scrollIntoView({behavior:'smooth'})}
-function continueAfterDate(){if(!selectedDate){alert('Please select delivery date');return}document.getElementById('customerDetails').classList.remove('hidden');document.getElementById('customerDetails').scrollIntoView({behavior:'smooth'})}
+let ageSel={};
+function renderProducts(){
+  const root=document.getElementById('products');root.innerHTML='';
+  const list=products.map((p,i)=>({p,i})).filter(x=>!linkMode||x.i===0);
+  if(linkMode&&!list.length){root.innerHTML='<p>'+esc(t('invalidLink'))+'</p>';return}
+  if(!linkMode)list.reverse();
+  list.forEach(({p,i})=>{const div=document.createElement('div');div.className='product';
+    div.innerHTML=`<img class="productPhoto ${p.photo?'':'hidden'}" id="photo${i}" ${p.photo?`src="${p.photo}"`:''} alt="${esc(p.name)}"><h3>${esc(p.name)}</h3><p class="muted"><b>${esc(t('productId'))}:</b> ${esc(p.id||'')}</p><label>${esc(t('selectAge'))}</label><div class="ageButtons" id="ages${i}" style="display:flex;flex-wrap:wrap;gap:7px">${p.prices.map((x,j)=>`<button class="secondary ageBtn" data-age="${j}" onclick="selectAge(${i},${j})">${esc(x.age)}</button>`).join('')}</div><div class="price" id="price${i}">${esc(t('selectAgeFirst'))}</div><button id="order${i}" onclick="order(${i})" disabled>${esc(t('orderNow'))}</button>`;
+    root.appendChild(div);
+    if(ageSel[i]!==undefined&&p.prices[ageSel[i]])selectAge(i,ageSel[i]);
+  });
+}
+function setPhoto(i,src){const el=document.getElementById('photo'+i);if(el&&src){el.src=src;el.classList.remove('hidden')}}
+function selectAge(i,j){const p=products[i];ageSel[i]=j;document.querySelectorAll(`#ages${i} .ageBtn`).forEach((b,k)=>{b.classList.toggle('active',k===j);b.style.background=k===j?'var(--gold)':'transparent';b.style.color=k===j?'#111':'var(--gold)'});document.getElementById(`price${i}`).textContent=`₹${p.prices[j].price}`;const ob=document.getElementById(`order${i}`);ob.disabled=false;ob.dataset.age=j}
+async function order(i){
+  if(FB){await loadShared();if(sharedFail){alert(t('alertNoNet'));return}}
+  const age=document.getElementById(`order${i}`).dataset.age;if(age===undefined){alert(t('alertAge'));return}
+  const pr=products[i].prices[age];chosen={product:products[i].name,age:pr.age,price:pr.price,pid:products[i].id||''};
+  renderSelectedInfo();
+  document.getElementById('booking').classList.remove('hidden');document.getElementById('payment').classList.add('hidden');document.getElementById('customerDetails').classList.add('hidden');
+  selectedDate=null;document.getElementById('continue').disabled=true;setDateStatus();renderCalendar();document.getElementById('booking').scrollIntoView({behavior:'smooth'})}
+function continueAfterDate(){if(!selectedDate){alert(t('alertDate'));return}document.getElementById('customerDetails').classList.remove('hidden');document.getElementById('customerDetails').scrollIntoView({behavior:'smooth'})}
+function renderSelectedInfo(){const el=document.getElementById('selectedProductInfo');if(!el)return;el.innerHTML=chosen?`<p><b>${esc(t('prodLbl'))}:</b> ${esc(chosen.product)}<br><b>${esc(t('ageLbl'))}:</b> ${esc(chosen.age)}<br><b>${esc(t('priceLbl'))}:</b> ₹${esc(chosen.price)}</p>`:''}
+function setDateStatus(){const el=document.getElementById('dateStatus');if(el)el.textContent=selectedDate?t('dateSelected',{d:niceDate(selectedDate)}):t('dateHint')}
 function renderCalendar(){
   let root=document.getElementById('calendar');root.innerHTML='';
   const start=new Date(today);start.setHours(0,0,0,0);
   const end=new Date(start);end.setDate(end.getDate()+59);
   const monthCursor=new Date(start.getFullYear(),start.getMonth(),1);
-  const weekdays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const weekdays=WK[lang]||WK.en;
   while(monthCursor<=end){
     const year=monthCursor.getFullYear(),month=monthCursor.getMonth();
     const firstDay=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate();
-    let html='<div class="calendarMonth"><div class="calendarMonthTitle">'+monthCursor.toLocaleDateString('en-IN',{month:'long',year:'numeric'})+'</div><div class="calendar">'+weekdays.map(w=>'<div class="calendarWeek">'+w+'</div>').join('');
+    let html='<div class="calendarMonth"><div class="calendarMonthTitle">'+monthCursor.toLocaleDateString(LOC[lang]||'en-IN',{month:'long',year:'numeric'})+'</div><div class="calendar">'+weekdays.map(w=>'<div class="calendarWeek">'+w+'</div>').join('');
     for(let blank=0;blank<firstDay;blank++)html+='<div></div>';
     for(let day=1;day<=days;day++){
       const date=new Date(year,month,day);date.setHours(0,0,0,0);
@@ -202,42 +277,64 @@ function renderCalendar(){
   }
   root.querySelectorAll('.day.available').forEach(el=>el.onclick=()=>{
     selectedDate=el.dataset.date;root.querySelectorAll('.day').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');
-    document.getElementById('dateStatus').textContent='Selected: '+selectedDate+' — Available';
+    setDateStatus();
     document.getElementById('continue').disabled=false;
   });
 }
-async function sendBooking(){
-  let name=document.getElementById('customerName').value.trim(),place=document.getElementById('place').value.trim(),phone=document.getElementById('phone').value.trim();
-  if(!name||!place||!phone||!selectedDate){alert('Please fill all details and select a date');return}
-  const btn=document.getElementById('submitOrder');btn.disabled=true;
-  const wa=window.open('about:blank','_blank');let done=false;
-  try{
-    if(FB){await loadShared();if(sharedFail){alert('Could not check the date. Please check your internet and try again.');return}}
-    if(countFor(selectedDate)>=capacity||blocked.includes(selectedDate)){alert('This date is full. Please choose another date.');renderCalendar();return}
-    let booking={...chosen,name,place,phone,date:selectedDate,created:new Date().toISOString()};
-    if(FB){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-      try{await fbReq('PUT','slots/'+selectedDate+'/'+id,true);await fbReq('PUT','bookings/'+id,booking)}catch(e){alert('Could not place the order. Please check your internet and try again.');return}
-      slotCounts[selectedDate]=(slotCounts[selectedDate]||0)+1}
-    bookings.push(booking);saveAll();
-    let productLink=location.href;let msg=`NEW BOOKING - VIVYAA DESIGNER%0AProduct: ${encodeURIComponent(chosen.product)}%0AAge: ${encodeURIComponent(chosen.age)}%0APrice: ₹${chosen.price}%0ACustomer: ${encodeURIComponent(name)}%0APlace: ${encodeURIComponent(place)}%0ACustomer WhatsApp: ${encodeURIComponent(phone)}%0ARequired Date: ${selectedDate}%0AProduct Photo / Link: ${encodeURIComponent(productLink)}`;
-    alert('Thank you for your order! 🙏\n\nYour order has been received successfully. Our Vivyaa Designer team will contact you within 24 hours.\n\nPlease send the order details in WhatsApp when it opens.');
-    const url='https://wa.me/917892824577?text='+msg;done=true;
-    if(wa)wa.location.href=url;else location.href=url;
-    renderCalendar();renderAdmin();document.getElementById('booking').classList.add('hidden');
-  }finally{btn.disabled=false;if(!done&&wa)wa.close()}
+let cust=null,lastBooking=null;
+function goPayment(){
+  const name=document.getElementById('customerName').value.trim(),place=document.getElementById('place').value.trim(),phone=document.getElementById('phone').value.trim();
+  if(!name||!place||!phone||!selectedDate){alert(t('alertFill'));return}
+  if(waNumber(phone).length<11){alert(t('alertPhone'));return}
+  cust={name,place,phone};saveDraft();showPaymentPanel();
 }
-function addAgeRow(){let d=document.createElement('div');d.className='ageRow';d.innerHTML='<input placeholder="Age (e.g. 2–3 Years)"><input type="number" placeholder="Price ₹"><button class="secondary" onclick="this.parentElement.remove()">×</button>';document.getElementById('agePrices').appendChild(d)}
-function saveProduct(){
+function showPaymentPanel(){renderPayInfo();document.getElementById('booking').classList.add('hidden');document.getElementById('payment').classList.remove('hidden');document.getElementById('payment').scrollIntoView({behavior:'smooth'})}
+function backFromPay(){document.getElementById('payment').classList.add('hidden');document.getElementById('booking').classList.remove('hidden');document.getElementById('booking').scrollIntoView({behavior:'smooth'})}
+function renderPayInfo(){const el=document.getElementById('payInfo');if(!el)return;if(!chosen||!cust){el.innerHTML='';return}el.innerHTML=`<p><b>${esc(t('prodLbl'))}:</b> ${esc(chosen.product)}<br><b>${esc(t('ageLbl'))}:</b> ${esc(chosen.age)}<br><b>${esc(t('priceLbl'))}:</b> ₹${esc(chosen.price)}<br><b>${esc(t('dateLbl'))}:</b> ${esc(niceDate(selectedDate))}<br><b>${esc(t('lName'))}:</b> ${esc(cust.name)}</p>`}
+function copyUpi(){const done=()=>alert(t('copied'));if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(UPI_ID).then(done).catch(()=>prompt('UPI ID',UPI_ID));else prompt('UPI ID',UPI_ID)}
+function saveDraft(){try{localStorage.vivyaaDraft=JSON.stringify({pid:products[0]&&products[0].id,chosen,selectedDate,cust,ts:Date.now()})}catch(e){}}
+function clearDraft(){try{localStorage.removeItem('vivyaaDraft')}catch(e){}}
+function restoreDraft(){if(!linkMode||!products[0])return;try{const d=JSON.parse(lsGet('vivyaaDraft')||'null');if(!d||d.pid!==products[0].id||Date.now()-d.ts>2*3600*1000||!d.chosen||!d.selectedDate||!d.cust)return;chosen=d.chosen;selectedDate=d.selectedDate;cust=d.cust;document.getElementById('customerName').value=cust.name;document.getElementById('place').value=cust.place;document.getElementById('phone').value=cust.phone;showPaymentPanel()}catch(e){}}
+async function confirmPaid(){
+  const utr=document.getElementById('utr').value.trim().replace(/[^A-Za-z0-9]/g,'').slice(0,30);
+  if(utr.length<8){alert(t('alertUtr'));document.getElementById('utr').focus();return}
+  const btn=document.getElementById('paidBtn');btn.disabled=true;
+  try{
+    if(FB){await loadShared();if(sharedFail){alert(t('alertNoNet'));return}}
+    if(countFor(selectedDate)>=capacity||blocked.includes(selectedDate)){alert(t('alertFull'));selectedDate=null;document.getElementById('customerDetails').classList.add('hidden');document.getElementById('continue').disabled=true;setDateStatus();renderCalendar();backFromPay();return}
+    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    const booking={id,product:chosen.product,age:chosen.age,price:chosen.price,pid:chosen.pid||'',name:cust.name,place:cust.place,phone:cust.phone,date:selectedDate,advance:ADVANCE,paid:'customer-confirmed',utr,lang,created:new Date().toISOString()};
+    if(FB){try{await fbReq('PUT','slots/'+selectedDate+'/'+id,true);await fbReq('PUT','bookings/'+id,booking)}catch(e){alert(t('alertPlaceFail'));return}slotCounts[selectedDate]=(slotCounts[selectedDate]||0)+1}
+    bookings.push(booking);saveAll();lastBooking=booking;clearDraft();
+    document.getElementById('payment').classList.add('hidden');document.getElementById('booking').classList.add('hidden');
+    renderOkSummary();document.getElementById('success').classList.remove('hidden');window.scrollTo(0,0);
+  }finally{btn.disabled=false}
+}
+function renderOkSummary(){const el=document.getElementById('okSummary');if(!el)return;const b=lastBooking;if(!b){el.innerHTML='';return}el.innerHTML=`<b>${esc(t('prodLbl'))}:</b> ${esc(b.product)} (${esc(b.age)})<br><b>${esc(t('dateLbl'))}:</b> ${esc(niceDate(b.date))}<br><b>${esc(t('lName'))}:</b> ${esc(b.name)}<br><b>${esc(t('advLbl'))}:</b> ₹${ADVANCE}`}
+function continueWhatsApp(){
+  const b=lastBooking;if(!b)return;
+  const text=['NEW BOOKING - VIVYAA DESIGNER',`Product: ${b.product}${b.pid?' ('+b.pid+')':''}`,`Age: ${b.age}`,`Price: ₹${b.price}`,`Advance: ₹${ADVANCE} paid (customer confirmed)`,`Transaction ID: ${b.utr}`,`Customer: ${b.name}`,`Place: ${b.place}`,`Customer WhatsApp: ${b.phone}`,`Required Date: ${niceDate(b.date)}`,`Customer language: ${LN[b.lang]||'English'}`,`Product Link: ${location.href}`].join('\n');
+  const url='https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent(text);
+  const w=window.open(url,'_blank');if(!w)location.href=url;
+}
+function ageLabel(n){return n===0?'0–11 Months':n+'–'+(n+1)+' Years'}
+function addAgeRow(){const n=document.querySelectorAll('#agePrices .ageRow').length;const d=document.createElement('div');d.className='ageRow';d.innerHTML='<input placeholder="Age (e.g. 2–3 Years)"><input type="number" placeholder="Price ₹"><button class="secondary" onclick="this.parentElement.remove()">×</button>';d.children[0].value=ageLabel(n);document.getElementById('agePrices').appendChild(d)}
+function resetAgeRows(){document.getElementById('agePrices').innerHTML='';addAgeRow()}
+let newPhotoData=null;
+function readPhoto(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const M=700,sc=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.72))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+async function photoPicked(input){const f=input.files&&input.files[0];const pv=document.getElementById('photoPreview');if(!f){newPhotoData=null;pv.classList.add('hidden');return}try{newPhotoData=await readPhoto(f);pv.src=newPhotoData;pv.classList.remove('hidden')}catch(e){newPhotoData=null;pv.classList.add('hidden');alert('Could not read this photo. Please choose another image.')}}
+async function saveProduct(){
   const name=document.getElementById('newProduct').value.trim();
-  let productId=document.getElementById('newProductId').value.trim().toUpperCase();
-  if(!productId.startsWith('VD-'))productId='VD-'+productId.replace(/^VD-/,'');
-  let prices=[...document.querySelectorAll('#agePrices .ageRow')].map(r=>({age:r.children[0].value.trim(),price:Number(r.children[1].value)})).filter(x=>x.age&&x.price>0);
+  const prices=[...document.querySelectorAll('#agePrices .ageRow')].map(r=>({age:r.children[0].value.trim(),price:Number(r.children[1].value)})).filter(x=>x.age&&x.price>0);
   if(!name||!prices.length){alert('Enter product name and at least one age/price');return}
-  const nextId='VD-'+String(products.length+1).padStart(3,'0');
-  products.push({id:nextId,name,prices});
+  const id=nextProductId();const p={id,name,prices};
+  if(newPhotoData){p.photo=newPhotoData;if(FB){try{await fbReq('PUT','photos/'+id,{img:newPhotoData},true)}catch(e){alert('Photo could not be saved online. Please login again and retry.');return}p.ph=1}}
+  products.push(p);productCounter=parseInt(id.replace(/\D/g,''))||productCounter;try{localStorage.vivyaaCounter=productCounter}catch(e){}
   currentLinkProduct=products.length-1;localStorage.vivyaaCurrentLinkProduct=currentLinkProduct;
-  saveAll();document.getElementById('newProduct').value='';document.getElementById('newProductId').value='VD-'+String(products.length+1).padStart(3,'0');document.getElementById('agePrices').innerHTML='';
-  renderProducts();renderAdmin();alert('Product saved with ID '+productId);
+  saveAll();
+  document.getElementById('newProduct').value='';document.getElementById('newPhoto').value='';newPhotoData=null;document.getElementById('photoPreview').classList.add('hidden');
+  document.getElementById('newProductId').value=nextProductId();resetAgeRows();
+  renderProducts();renderAdmin();alert('Product saved with ID '+id);
 }
 function saveCapacity(){capacity=Math.max(1,Number(document.getElementById('capacity').value)||2);localStorage.vivyaaCapacity=capacity;if(FB)fbSync('PUT','settings/capacity',capacity);renderCalendar();renderAdmin()}
 function updateDateBlockButton(){
@@ -301,13 +398,31 @@ function selectCalendarDate(iso){
 }
 function renderAdmin(){renderProductLinks();renderBlockedDates();const dp=document.getElementById('blockDatePicker');if(dp)dp.min=today.toISOString().slice(0,10);updateDateBlockButton();if(document.getElementById('allProductsHistory')&&!document.getElementById('allProductsHistory').classList.contains('hidden'))renderAllProductsHistory();document.getElementById('capacity').value=capacity;const list=FB?(adminBookings||[]):bookings;
 const st=document.getElementById('fbStatus');if(st)st.textContent=FB?(fbToken?'Online sync ON: blocked dates, capacity and bookings are shared with every customer link.':'Online sync ON: please login.'):'Online sync is OFF: blocked dates apply only on this device. Add the Firebase details at the top of the script to turn it ON.';
-let root=document.getElementById('bookingList');if(!list.length){root.innerHTML='<p class="muted">No bookings yet.</p>';return}
-root.innerHTML='<table><tr><th>Date</th><th>Customer</th><th>Place / Address</th><th>Product</th><th>Age</th><th>Price</th><th>Phone</th>'+(FB?'<th></th>':'')+'</tr>'+list.map(b=>`<tr><td>${esc(b.date)}</td><td>${esc(b.name)}</td><td>${esc(b.place||'—')}</td><td>${esc(b.product)}</td><td>${esc(b.age)}</td><td>₹${esc(b.price)}</td><td>${esc(b.phone)}</td>${FB?`<td><button class="secondary" onclick="deleteBooking('${esc(b.id)}','${esc(b.date)}')">×</button></td>`:''}</tr>`).join('')+'</table>'}
+applyLinksToggle();renderBookings()}
+function renderBookings(){
+  if(!FB)bookings.forEach((b,i)=>{if(!b.id)b.id='L'+i});
+  const list=(FB?(adminBookings||[]):bookings).slice().sort((x,y)=>String(y.created||'').localeCompare(String(x.created||'')));
+  const root=document.getElementById('bookingList');
+  if(!list.length){root.innerHTML='<p class="muted">No bookings yet.</p>';return}
+  root.innerHTML='<p class="muted">Check that ₹500 has reached your UPI app before you confirm to the customer. The × button deletes a booking and frees its date.</p><div style="overflow-x:auto"><table><tr><th>Date</th><th>Customer</th><th>Phone</th><th>Address</th><th>Product</th><th>Age</th><th>Price</th><th>Advance</th><th>WhatsApp</th>'+(FB?'<th></th>':'')+'</tr>'+list.map(b=>{const n=Number(b.shared)||0;const cls=n>=2?'sent2':n===1?'sent1':'';const label=n===0?'SHARE ON WHATSAPP':'SENT ('+n+') — SEND AGAIN';
+    return `<tr><td>${esc(niceDate(b.date))}</td><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td>${esc(b.place||'—')}</td><td>${esc(b.product)}</td><td>${esc(b.age)}</td><td>₹${esc(b.price)}</td><td>${b.advance?'₹'+esc(b.advance)+'<br><small>customer confirmed'+(b.utr?'<br>Txn ID: '+esc(b.utr):'')+'</small>':'—'}</td><td><button class="waBtn ${cls}" onclick="shareBooking('${esc(b.id)}')">${label}</button><br><small>${esc(LN[b.lang]||'English')}</small></td>${FB?`<td><button class="secondary" onclick="deleteBooking('${esc(b.id)}','${esc(b.date)}')">×</button></td>`:''}</tr>`}).join('')+'</table></div>'}
+function shareBooking(id){
+  const list=FB?(adminBookings||[]):bookings;const b=list.find(x=>String(x.id)===String(id));if(!b)return;
+  const L=MSG[b.lang]?b.lang:'en';
+  window.open('https://wa.me/'+waNumber(b.phone)+'?text='+encodeURIComponent(MSG[L](b)),'_blank');
+  b.shared=(Number(b.shared)||0)+1;
+  if(FB)fbSync('PUT','bookings/'+b.id+'/shared',b.shared);else saveAll();
+  renderBookings();
+}
 function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 if(linkMode){document.body.classList.add('product-link-mode');document.getElementById('mainTabs').classList.add('hidden');document.getElementById('admin').classList.add('hidden');document.getElementById('shop').classList.remove('hidden');document.getElementById('booking').classList.add('hidden');}
-renderProducts();
-if(!linkMode){renderAdmin();addAgeRow();addAgeRow();if(location.hash==='#admin')adminTab();}
+applyLang();renderProducts();setDateStatus();
+document.getElementById('payGpay').href='tez://upi/pay?'+UPI_QUERY;document.getElementById('payPhonePe').href='phonepe://pay?'+UPI_QUERY;document.getElementById('payPaytm').href='paytmmp://pay?'+UPI_QUERY;document.getElementById('payUpi').href='upi://pay?'+UPI_QUERY;
+if(linkMode){
+  if(FB&&products[0]&&products[0].id){fbReq('GET','photos/'+encodeURIComponent(products[0].id)).then(d=>{if(d&&d.img){products[0].photo=d.img;setPhoto(0,d.img)}}).catch(()=>{})}
+  restoreDraft();
+}else{document.getElementById('newProductId').value=nextProductId();renderAdmin();resetAgeRows();if(location.hash==='#admin')adminTab();}
 </script>
 </body>
 </html>
