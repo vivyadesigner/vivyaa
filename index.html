@@ -243,7 +243,7 @@ function renderProducts(){
   });
 }
 function setPhoto(i,src){const el=document.getElementById('photo'+i);if(el&&src){el.src=src;el.classList.remove('hidden')}}
-function selectAge(i,j){const p=products[i];ageSel[i]=j;document.querySelectorAll(`#ages${i} .ageBtn`).forEach((b,k)=>{b.classList.toggle('active',k===j);b.style.background=k===j?'var(--gold)':'transparent';b.style.color=k===j?'#111':'var(--gold)'});document.getElementById(`price${i}`).textContent=`₹${p.prices[j].price}`;const ob=document.getElementById(`order${i}`);ob.disabled=false;ob.dataset.age=j}
+function selectAge(i,j){const p=products[i];if(ageSel[i]!==undefined&&ageSel[i]!==j)return;ageSel[i]=j;document.querySelectorAll(`#ages${i} .ageBtn`).forEach((b,k)=>{const on=k===j;b.classList.toggle('active',on);b.disabled=!on;b.style.opacity=on?'1':'.3';b.style.background=on?'var(--gold)':'transparent';b.style.color=on?'#111':'var(--gold)'});document.getElementById(`price${i}`).textContent=`₹${p.prices[j].price}`;const ob=document.getElementById(`order${i}`);ob.disabled=false;ob.dataset.age=j}
 async function order(i){
   if(FB){await loadShared();if(sharedFail){alert(t('alertNoNet'));return}}
   const age=document.getElementById(`order${i}`).dataset.age;if(age===undefined){alert(t('alertAge'));return}
